@@ -1,6 +1,6 @@
 Quesa’s OpenGL renderer makes it possible to use several rendering effects that were not available in QuickDraw 3D. This document describes those effects and how to enable them. 
 
-[TOC]
+
 
 # Shadows
 

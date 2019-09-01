@@ -1,4 +1,4 @@
-[TOC]
+
 
 ## Prefer TriMesh for 2D Geometry
 

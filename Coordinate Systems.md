@@ -1,7 +1,7 @@
 Quesa uses a number of coordinate system and transformations between them. 
  
 
-[TOC]
+
 
 # Local and World Space
 

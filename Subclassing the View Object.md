@@ -2,7 +2,6 @@ The objects submitted to rendering/bounding/picking/writing loops are often grou
 
 The Geom Test sample uses a view subclass in order to display vertex or face normals of geometries. To accomplish this well enough for the example, it is only necessary to override one method, the one that submits a retained object to the renderer. 
 
-[TOC]
 
 ## Writing a Metahandler
 

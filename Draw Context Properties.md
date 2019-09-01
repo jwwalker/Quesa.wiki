@@ -1,6 +1,6 @@
 Draw context properties are values that may be attached to a draw context object, using Q3Object_SetProperty, to request special rendering behavior. The request may be handled by only some renderers (e.g., only the OpenGL renderer) or only some platforms. 
 
-[TOC]
+
 
 ## kQ3DrawContextPropertyClearDepthBufferFlag
 
