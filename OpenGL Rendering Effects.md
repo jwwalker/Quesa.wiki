@@ -4,11 +4,11 @@ Quesa’s OpenGL renderer makes it possible to use several rendering effects tha
 
 # Shadows
 
-QuickDraw 3D’s standard renderer did not support shadows, but the QuickDraw 3D APIs do have several features relating to shadows: One can designate any light as casting a shadow or not, and there are style objects to specify which objects cast shadows and which objects receive shadows. Quesa implements shadows using a standard OpenGL technique known as _stencil shadows_ or _[shadow volumes](http://en.wikipedia.org/wiki/Shadow_volume)_. This implementation makes use of the casts-shadows option on lights and the casts-shadows style object. 
+QuickDraw 3D’s standard renderer did not support shadows, but the QuickDraw 3D APIs do have several features relating to shadows: One can designate any light as casting a shadow or not, and there are style objects to specify which objects cast shadows and which objects receive shadows. Quesa implements shadows using a standard OpenGL technique known as _stencil shadows_ or _[shadow volumes](https://en.wikipedia.org/wiki/Shadow_volume)_. This implementation makes use of the casts-shadows option on lights and the casts-shadows style object. 
 
 Quesa must make 2 additional rendering passes for each shadow-casting light, one to mark the shadow location in the stencil buffer and one to add the contribution of the light to the color buffer. Consequently you would be wise to limit the number of lights that cast shadows. 
 
-Quesa’s shadow implementation does not currently respect the receive shadows style. Translucent objects do not cast shadows, nor do points or lines. 
+Translucent objects do not cast shadows, nor do points or lines. 
 
 To use shadows, your OpenGL device driver must support either OpenGL 2.0 or later, or the `GL_EXT_stencil_two_side` extension. If this requirement is not met, requesting shadows in Quesa will have no effect. 
 
@@ -40,23 +40,9 @@ The shadow algorithm sets the _yon_ value of your camera range to infinity. To p
 
 The optional renderer property `kQ3RendererPropertyAttenuationThreshold` can be used to fine-tune shadow rendering performance. The idea is that if a point or spot light is attenuated by distance, then objects sufficiently far away from the light can be skipped when rendering shadows for that light. 
 
-# Per-Pixel Lighting
+# Cartoon Style
 
-OpenGL’s standard rendering pipeline computes lighting at each vertex, and then interpolates across each triangle or edge. This can cause visible inaccuracies, which are especially noticeable if you use spot lights or nearby point lights. Of course you can reduce these inaccuracies by using a finer triangulation, but of course that has a performance penalty, and the triangulation may not be under your control. A better solution is to use _[per-pixel lighting](http://en.wikipedia.org/wiki/Per-pixel_lighting)_ to compute the effect of each light at each pixel. This technique makes use of the programmable vertex and fragment shaders available in newer OpenGL drivers. 
-
-To request per-pixel lighting, you set a flag on the renderer object. The renderer checks this flag at the beginning of each frame.
-
-```
-#!cpp
-TQ3Boolean    pplFlag = kQ3True;
-Q3Object_SetProperty( theRenderer,
-    kQ3RendererPropertyPerPixelLighting,
-    sizeof(pplFlag), &pplFlag );
-```
-
-The requirement on the video card and driver is that either the OpenGL version be 2.0 or better, or that the extensions `GL_ARB_shading_language_100`, `GL_ARB_shader_objects`, `GL_ARB_vertex_shader`, and `GL_ARB_fragment_shader` be supported. 
-
-Per-pixel lighting can be modified to achieve a cartoon-like effect using the optional renderer properties `kQ3RendererPropertyQuantizePerPixelLight` and `kQ3RendererPropertyCartoonLightNearEdge`. 
+Quesa's rendering can be modified to achieve a cartoon-like effect using the optional renderer properties `kQ3RendererPropertyQuantizePerPixelLight` and `kQ3RendererPropertyCartoonLightNearEdge`. 
 
   
 

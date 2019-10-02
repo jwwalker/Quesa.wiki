@@ -81,4 +81,4 @@ This property, which may only be used with a pixmap draw context, requests that 
 ## kQ3DrawContextPropertyGLPixelFormat
 
 _Data type:_ AGLPixelFormat on Mac/Carbon, NSOpenGLPixelFormat* on Mac/Cocoa, int on Windows.  
-This property requests a specific OpenGL pixel format. The most likely reason to do so is to permit full-screen antialiasing by creating a pixel format that supports multisampling. The Cocoa example in the Quesa SDK illustrates the use of this property for a Cocoa context.
+This property requests a specific OpenGL pixel format. The most likely reason to do so is to permit full-screen antialiasing by creating a pixel format that supports multisampling. Note: in Mac/Cocoa, the preferred approach is to use a view that's an instance of a subclass of `NSOpenGLView`, and set its `pixelFormat` property as desired.
